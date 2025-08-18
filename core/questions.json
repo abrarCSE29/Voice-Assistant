@@ -1,0 +1,30 @@
+[
+  {
+    "questionnaire": {
+      "question": "What phone do you use?",
+      "options": ["Samsung", "Nokia", "Apple", "Google Pixel"]
+    },
+    "answer": "I have been using a Nokia phone for the last 5 years."
+  },
+  {
+    "questionnaire": {
+      "question": "What is your favorite color?",
+      "options": ["Red", "Blue", "Green", "Yellow"]
+    },
+    "answer": "I love the color of the sky on a clear day."
+  },
+  {
+    "questionnaire": {
+      "question": "What is your preferred mode of transport?",
+      "options": ["Car", "Bicycle", "Train", "Bus"]
+    },
+    "answer": "I prefer cycling to work, it's good for my health."
+  },
+  {
+    "questionnaire": {
+      "question": "Which operating system do you use?",
+      "options": ["Windows", "macOS", "Linux"]
+    },
+    "answer": "My main machine runs on a Linux distro."
+  }
+]
