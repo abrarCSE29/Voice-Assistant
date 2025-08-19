@@ -9,6 +9,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 def process_user_answer(data: dict):
+    print(data)
     """
     Processes a user's answer to a questionnaire question using a Google LLM.
 

@@ -1,0 +1,18 @@
+Metadata-Version: 2.4
+Name: voice-assistant
+Version: 0.1.0
+Summary: Add your description here
+Requires-Python: >=3.13
+Description-Content-Type: text/markdown
+Requires-Dist: faster-whisper>=1.2.0
+Requires-Dist: flask>=3.1.1
+Requires-Dist: langchain>=0.3.27
+Requires-Dist: langchain-google-genai>=2.1.9
+Requires-Dist: numpy>=2.3.2
+Requires-Dist: pyaudio>=0.2.14
+Requires-Dist: python-dotenv>=1.1.1
+Requires-Dist: setuptools<81
+Requires-Dist: torch>=2.8.0
+Requires-Dist: gTTS
+Requires-Dist: playsound==1.2.2
+Requires-Dist: mutagen>=1.47.0

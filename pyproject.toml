@@ -15,8 +15,8 @@ dependencies = [
     "setuptools<81",
     "torch>=2.8.0",
     "gTTS",
-    "playsound==1.2.2",
     "mutagen>=1.47.0",
+    "playsound3>=3.2.5",
 ]
 
 [tool.setuptools.packages.find]
