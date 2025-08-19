@@ -16,7 +16,7 @@ SILENCE_THRESHOLD = 400
 SILENCE_DURATION_TO_STOP = 2.0  # Stop after 2 seconds of silence
 
 # Initialize FastWhisper model
-model_size = "large-v2"
+model_size = "models/anuragshas/whisper-small-bn-ct2"
 model = WhisperModel(model_size, device="cpu", compute_type="int16")
 
 def is_silent(data, threshold=SILENCE_THRESHOLD):
