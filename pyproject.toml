@@ -18,13 +18,10 @@ dependencies = [
     "mutagen>=1.47.0",
     "playsound3>=3.2.5",
     "transformers>=4.55.2",
+    "pydub>=0.25.1",
 ]
 
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["core*", "api*"]
 
-[tool.uv.workspace]
-members = [
-    "3.9",
-]
