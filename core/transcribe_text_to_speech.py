@@ -1,5 +1,5 @@
 from gtts import gTTS
-from playsound import playsound
+from playsound3 import playsound
 import os
 from mutagen.mp3 import MP3
 
@@ -22,7 +22,7 @@ def read_question(data: dict):
 
         if question and options:
             text_to_read = f"{question} Your options are: {', '.join(options)}"
-            tts = gTTS(text=text_to_read, lang='en')
+            tts = gTTS(text=text_to_read, lang='bn')
             audio_file = "question.mp3"
             tts.save(audio_file)
             

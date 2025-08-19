@@ -16,7 +16,7 @@ SILENCE_THRESHOLD = 400
 SILENCE_DURATION_TO_STOP = 2.0  # Stop after 2 seconds of silence
 
 # Initialize FastWhisper model
-model_size = "tiny"
+model_size = "large-v2"
 model = WhisperModel(model_size, device="cpu", compute_type="int16")
 
 def is_silent(data, threshold=SILENCE_THRESHOLD):
@@ -89,9 +89,11 @@ def record_audio():
         return ""
 
     print("Transcribing audio...")
-    segments, _ = model.transcribe(audio_np, beam_size=5, language="en")
+    segments, _ = model.transcribe(audio_np, beam_size=5, language="bn")
     
     transcribed_text = " ".join(segment.text for segment in segments)
     
     print(f"Transcription: {transcribed_text}")
+    with open("answer.txt","w",encoding="utf-8") as f:
+        f.write(transcribed_text.strip())
     return transcribed_text.strip()
