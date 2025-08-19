@@ -7,7 +7,7 @@ requires-python = ">=3.13"
 dependencies = [
     "faster-whisper>=1.2.0",
     "flask>=3.1.1",
-    "langchain>=0.3.27",
+    "langchain[ollama]>=0.3.27",
     "langchain-google-genai>=2.1.9",
     "numpy>=2.3.2",
     "pyaudio>=0.2.14",
@@ -17,6 +17,7 @@ dependencies = [
     "gTTS",
     "mutagen>=1.47.0",
     "playsound3>=3.2.5",
+    "transformers>=4.55.2",
 ]
 
 [tool.setuptools.packages.find]
