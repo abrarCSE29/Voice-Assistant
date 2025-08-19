@@ -35,6 +35,7 @@ filelock==3.19.1
     # via
     #   huggingface-hub
     #   torch
+    #   transformers
 filetype==1.2.0
     # via langchain-google-genai
 flask==3.1.1
@@ -72,11 +73,14 @@ h11==0.16.0
 httpcore==1.0.9
     # via httpx
 httpx==0.28.1
-    # via langsmith
+    # via
+    #   langsmith
+    #   ollama
 huggingface-hub==0.34.4
     # via
     #   faster-whisper
     #   tokenizers
+    #   transformers
 humanfriendly==10.0
     # via coloredlogs
 idna==3.10
@@ -100,9 +104,12 @@ langchain-core==0.3.74
     # via
     #   langchain
     #   langchain-google-genai
+    #   langchain-ollama
     #   langchain-text-splitters
 langchain-google-genai==2.1.9
     # via voice-assistant (pyproject.toml)
+langchain-ollama==0.3.6
+    # via langchain
 langchain-text-splitters==0.3.9
     # via langchain
 langsmith==0.4.14
@@ -125,6 +132,9 @@ numpy==2.3.2
     #   voice-assistant (pyproject.toml)
     #   ctranslate2
     #   onnxruntime
+    #   transformers
+ollama==0.5.3
+    # via langchain-ollama
 onnxruntime==1.22.1
     # via faster-whisper
 orjson==3.11.2
@@ -135,7 +145,8 @@ packaging==25.0
     #   langchain-core
     #   langsmith
     #   onnxruntime
-playsound==1.2.2
+    #   transformers
+playsound3==3.2.5
     # via voice-assistant (pyproject.toml)
 proto-plus==1.26.1
     # via
@@ -163,18 +174,26 @@ pydantic==2.11.7
     #   langchain-core
     #   langchain-google-genai
     #   langsmith
+    #   ollama
 pydantic-core==2.33.2
     # via pydantic
+pydub==0.25.1
+    # via voice-assistant (pyproject.toml)
 pyreadline3==3.5.4
     # via humanfriendly
 python-dotenv==1.1.1
     # via voice-assistant (pyproject.toml)
+pywin32==311
+    # via playsound3
 pyyaml==6.0.2
     # via
     #   ctranslate2
     #   huggingface-hub
     #   langchain
     #   langchain-core
+    #   transformers
+regex==2025.7.34
+    # via transformers
 requests==2.32.4
     # via
     #   google-api-core
@@ -183,10 +202,13 @@ requests==2.32.4
     #   langchain
     #   langsmith
     #   requests-toolbelt
+    #   transformers
 requests-toolbelt==1.0.0
     # via langsmith
 rsa==4.9.1
     # via google-auth
+safetensors==0.6.2
+    # via transformers
 setuptools==80.9.0
     # via
     #   voice-assistant (pyproject.toml)
@@ -203,13 +225,18 @@ sympy==1.14.0
 tenacity==9.1.2
     # via langchain-core
 tokenizers==0.21.4
-    # via faster-whisper
+    # via
+    #   faster-whisper
+    #   transformers
 torch==2.8.0
     # via voice-assistant (pyproject.toml)
 tqdm==4.67.1
     # via
     #   faster-whisper
     #   huggingface-hub
+    #   transformers
+transformers==4.55.2
+    # via voice-assistant (pyproject.toml)
 typing-extensions==4.14.1
     # via
     #   huggingface-hub
