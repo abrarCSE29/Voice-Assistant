@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automated Voice Assistant</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 119, 198, 0.2) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Floating particles animation */
+        .particle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float 15s infinite linear;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Start Screen Styles */
+        #start-screen {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 90%;
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        #start-screen h1 {
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            font-weight: 300;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        #start-screen p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.2em;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        #questionnaire-selection {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        #questionnaire-selection button {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(238, 90, 82, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #questionnaire-selection button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        #questionnaire-selection button:hover::before {
+            left: 100%;
+        }
+
+        #questionnaire-selection button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(238, 90, 82, 0.4);
+        }
+
+        /* Main Container Styles */
+        .main-layout {
+            display: flex;
+            gap: 30px;
+            width: 95%;
+            max-width: 1400px;
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            flex: 1;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Q&A History Panel */
+        .history-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            width: 400px;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .history-panel h2 {
+            color: #333;
+            font-size: 1.5em;
+            margin-bottom: 25px;
+            font-weight: 300;
+            text-align: center;
+            position: relative;
+        }
+
+        .history-panel h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .qa-item {
+            margin-bottom: 25px;
+            padding: 20px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-left: 4px solid #667eea;
+            animation: fadeInLeft 0.5s ease-out;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .qa-item.current {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-left-color: #2196f3;
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(33, 150, 243, 0.2);
+        }
+
+        .qa-question {
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-size: 0.95em;
+            display: flex;
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .qa-question i {
+            color: #667eea;
+            margin-right: 8px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .qa-answer {
+            color: #666;
+            font-size: 0.9em;
+            display: flex;
+            align-items: flex-start;
+            text-align: left;
+            padding-left: 4px;
+        }
+
+        .qa-answer i {
+            color: #28a745;
+            margin-right: 8px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .qa-answer.processing {
+            color: #f39c12;
+            font-style: italic;
+        }
+
+        .qa-answer.processing i {
+            color: #f39c12;
+        }
+
+        .question-number {
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8em;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Custom scrollbar for history panel */
+        .history-panel::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .history-panel::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        .history-panel::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 4px;
+        }
+
+        .history-panel::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(45deg, #5a6fd8, #6a4190);
+        }
+
+        .container h1 {
+            color: #333;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            font-weight: 300;
+            position: relative;
+        }
+
+        .container h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        #question {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            font-size: 1.3em;
+            color: #333;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            animation: questionPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes questionPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .options {
+            background: rgba(103, 126, 234, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            color: #555;
+            font-size: 1em;
+            border-left: 4px solid #667eea;
+        }
+
+        #status {
+            background: rgba(118, 75, 162, 0.1);
+            padding: 15px 20px;
+            border-radius: 25px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #666;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(118, 75, 162, 0.2);
+            position: relative;
+        }
+
+        #status.listening::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            width: 10px;
+            height: 10px;
+            background: #4CAF50;
+            border-radius: 50%;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
+            }
+            50% { 
+                transform: scale(1.2);
+                box-shadow: 0 0 0 10px rgba(76, 175, 80, 0);
+            }
+        }
+
+        #response {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            font-weight: 500;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(79, 172, 254, 0.3);
+            animation: responseSlide 0.5s ease-out;
+        }
+
+        @keyframes responseSlide {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Loading spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(100, 100, 100, 0.3);
+            border-radius: 50%;
+            border-top-color: #333;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+        
+        #questionnaire-selection .spinner {
+            border-top-color: #fff;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Sound wave animation */
+        .sound-wave {
+            display: inline-flex;
+            align-items: center;
+            margin-right: 10px;
+        }
+
+        .sound-wave span {
+            display: inline-block;
+            width: 3px;
+            height: 20px;
+            background: #4CAF50;
+            margin: 0 1px;
+            animation: soundWave 1.2s ease-in-out infinite;
+        }
+
+        .sound-wave span:nth-child(2) { animation-delay: 0.1s; }
+        .sound-wave span:nth-child(3) { animation-delay: 0.2s; }
+        .sound-wave span:nth-child(4) { animation-delay: 0.3s; }
+
+        @keyframes soundWave {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(0.3); }
+        }
+
+        /* Responsive design */
+        @media (max-width: 1200px) {
+            .main-layout {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .history-panel {
+                width: 90%;
+                max-width: 700px;
+                max-height: 300px;
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #start-screen, .container {
+                padding: 30px 20px;
+                margin: 20px;
+            }
+            
+            #start-screen h1 {
+                font-size: 2em;
+            }
+            
+            #question {
+                font-size: 1.1em;
+                padding: 20px;
+            }
+            
+            #questionnaire-selection {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            #questionnaire-selection button {
+                width: 200px;
+            }
+
+            .main-layout {
+                gap: 20px;
+                width: 95%;
+            }
+
+            .history-panel {
+                padding: 20px;
+                max-height: 250px;
+            }
+
+            .qa-item {
+                padding: 15px;
+                margin-bottom: 15px;
+            }
+        }
+
+        /* Success animation */
+        @keyframes successBounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .success-animation {
+            animation: successBounce 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating particles -->
+    <script>
+        function createParticles() {
+            if (document.getElementById('start-screen') && !document.getElementById('start-screen').classList.contains('hidden')) {
+                return; // Don't create particles on the main screen to save resources
+            }
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.left = Math.random() * 100 + 'vw';
+                    particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                    particle.style.animationDelay = Math.random() * 15 + 's';
+                    document.body.appendChild(particle);
+                    
+                    setTimeout(() => {
+                        particle.remove();
+                    }, 25000);
+                }, i * 300);
+            }
+        }
+        
+        createParticles();
+        setInterval(createParticles, 15000);
+    </script>
+
+    <div id="start-screen">
+        <h1><i class="fas fa-microphone-alt"></i> Voice Assistant</h1>
+        <p>Select your preferred language to begin the interactive questionnaire</p>
+        <div id="questionnaire-selection">
+            <button data-file="questions.json">
+                <i class="fas fa-globe-americas"></i> English
+            </button>
+            <button data-file="questions_bangla.json">
+                <i class="fas fa-globe-asia"></i> বাংলা
+            </button>
+        </div>
+    </div>
+
+    <div class="main-layout hidden" id="main-container">
+        <div class="container">
+            <h1><i class="fas fa-robot"></i> Voice Assistant</h1>
+            <div id="question">
+                <i class="fas fa-question-circle" style="margin-right: 10px; color: #667eea;"></i>
+                Loading question...
+            </div>
+            <div class="options" id="options">
+                <i class="fas fa-list-ul" style="margin-right: 8px;"></i>
+                <span id="options-text"></span>
+            </div>
+            <div id="status">
+                <i class="fas fa-info-circle" style="margin-right: 8px;"></i>
+                Ready to start...
+            </div>
+            <div id="response" style="display: none;">
+                <i class="fas fa-check-circle" style="margin-right: 10px;"></i>
+                <span id="response-text"></span>
+            </div>
+        </div>
+
+        <div class="history-panel">
+            <h2><i class="fas fa-history"></i> Q&A History</h2>
+            <div id="qa-history"></div>
+        </div>
+    </div>
+
+    <script>
+        const questionnaireSelection = document.getElementById('questionnaire-selection');
+        const startScreen = document.getElementById('start-screen');
+        const mainContainer = document.getElementById('main-container');
+        
+        const questionElement = document.getElementById('question');
+        const optionsElement = document.getElementById('options');
+        const optionsText = document.getElementById('options-text');
+        const responseElement = document.getElementById('response');
+        const responseText = document.getElementById('response-text');
+        const statusElement = document.getElementById('status');
+        const qaHistoryContainer = document.getElementById('qa-history');
+
+        let mediaRecorder;
+        let audioChunks = [];
+        let questions = [];
+        let currentQuestionIndex = 0; 
+        let audioPlayer = new Audio();
+        let question_language;
+
+        // Silence Detection Variables
+        let audioContext;
+        let mediaStreamSource;
+        let analyser;
+        let silenceDetectionFrame;
+        const SILENCE_THRESHOLD = -27; // Adjusted for better sensitivity
+        const SILENCE_DURATION = 3000;
+        let silenceStartTime = 0;
+
+        questionnaireSelection.addEventListener('click', async (event) => {
+            const button = event.target.closest('button');
+            if (!button) return;
+
+            const filename = button.dataset.file;
+            console.log(filename);
+            
+            question_language = filename.includes('bangla') ? 'bn' : 'en';
+            console.log("Selected language:", question_language);
+            const originalContent = button.innerHTML;
+            button.innerHTML = '<div class="spinner"></div>Loading...';
+            button.disabled = true;
+            
+            try {
+                await navigator.mediaDevices.getUserMedia({ audio: true });
+                await fetchAllQuestions(filename);
+                startScreen.style.animation = 'slideOutDown 0.5s ease-in forwards';
+                setTimeout(() => {
+                    startScreen.classList.add('hidden');
+                    mainContainer.classList.remove('hidden');
+                    handleQuestion();
+                }, 500);
+            } catch (error) {
+                console.error('Error starting session:', error);
+                alert('Microphone access is required to start the session. Please allow microphone access and try again.');
+                button.innerHTML = originalContent;
+                button.disabled = false;
+            }
+        });
+
+        async function fetchAllQuestions(filename) {
+            statusElement.innerHTML = '<div class="spinner"></div>Loading questionnaire...';
+            try {
+                const response = await fetch(`/questions/${filename}`);
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                questions = await response.json();
+            } catch (error) {
+                console.error('Error fetching questions:', error);
+                questionElement.innerHTML = '<i class="fas fa-exclamation-triangle" style="color: #e74c3c; margin-right: 10px;"></i>Failed to load questionnaire.';
+                statusElement.innerHTML = '<i class="fas fa-times-circle" style="color: #e74c3c; margin-right: 8px;"></i>Error loading. Please refresh.';
+            }
+        }
+        
+        async function handleQuestion() {
+            if (currentQuestionIndex >= questions.length) {
+                questionElement.innerHTML = '<i class="fas fa-check-circle" style="color: #27ae60; margin-right: 10px;"></i>All questions answered. Thank you!';
+                optionsElement.style.display = 'none';
+                statusElement.innerHTML = '<i class="fas fa-flag-checkered" style="color: #27ae60; margin-right: 8px;"></i>Session complete.';
+                questionElement.classList.add('success-animation');
+                if (document.querySelector('.qa-item.current')) {
+                    document.querySelector('.qa-item.current').classList.remove('current');
+                }
+                return;
+            }
+
+            const currentQuestion = questions[currentQuestionIndex];
+            const questionText = currentQuestion.questionnaire.question;
+
+            questionElement.innerHTML = `<i class="fas fa-question-circle" style="margin-right: 10px; color: #667eea;"></i>${questionText}`;
+            optionsText.textContent = currentQuestion.questionnaire.options.join(', ');
+            responseElement.style.display = 'none';
+
+            // ADD HISTORY ITEM and get its ID
+            const historyId = addHistoryItem(questionText);
+            updateCurrentQuestion(historyId);
+            
+            try {
+                statusElement.innerHTML = '<div class="spinner"></div>Generating audio...';
+                const audioResponse = await fetch('/generate_audio', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question: currentQuestion, language : question_language }),
+                });
+                if (!audioResponse.ok) throw new Error('Failed to generate audio');
+                const audioData = await audioResponse.json();
+                // Pass historyId to the next function
+                playAudioQuestion(audioData.audio_file_url, historyId);
+            } catch (error) {
+                console.error('Error generating audio:', error);
+                // Pass historyId even on failure
+                startRecording(historyId); 
+            }
+        }
+
+        function playAudioQuestion(url, historyId) {
+            if (!url) {
+                startRecording(historyId);
+                return;
+            }
+            audioPlayer.src = url;
+            audioPlayer.onended = () => startRecording(historyId);
+            audioPlayer.onerror = (e) => {
+                console.error('Error playing audio:', e);
+                startRecording(historyId);
+            };
+            audioPlayer.play().then(() => {
+                statusElement.innerHTML = '<i class="fas fa-volume-up" style="margin-right: 8px; color: #3498db;"></i>Playing question...';
+            }).catch(error => {
+                console.error('Autoplay failed:', error);
+                startRecording(historyId);
+            });
+        }
+
+        async function startRecording(historyId) {
+            statusElement.innerHTML = '<div class="sound-wave"><span></span><span></span><span></span><span></span></div>Listening for your answer...';
+            statusElement.classList.add('listening');
+            audioChunks = [];
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+                mediaRecorder.ondataavailable = event => audioChunks.push(event.data);
+                mediaRecorder.onstop = () => {
+                    stream.getTracks().forEach(track => track.stop());
+                    statusElement.classList.remove('listening');
+                    processRecording(historyId);
+                };
+                
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                mediaStreamSource = audioContext.createMediaStreamSource(stream);
+                analyser = audioContext.createAnalyser();
+                analyser.fftSize = 2048;
+                mediaStreamSource.connect(analyser);
+
+                mediaRecorder.start();
+                detectSilence(historyId);
+            } catch (error) {
+                console.error('Error accessing microphone:', error);
+                statusElement.innerHTML = '<i class="fas fa-microphone-slash" style="color: #e74c3c; margin-right: 8px;"></i>Microphone access denied';
+            }
+        }
+
+        function detectSilence(historyId) {
+            const dataArray = new Uint8Array(analyser.frequencyBinCount);
+            analyser.getByteFrequencyData(dataArray);
+            let sum = dataArray.reduce((acc, val) => acc + val, 0);
+            const average = sum / dataArray.length;
+            const volume = 20 * Math.log10(average / 255);
+
+            if (volume < SILENCE_THRESHOLD) {
+                if (silenceStartTime === 0) {
+                    silenceStartTime = Date.now();
+                } else if (Date.now() - silenceStartTime > SILENCE_DURATION) {
+                    stopRecording();
+                    return; 
+                }
+            } else {
+                silenceStartTime = 0;
+            }
+            silenceDetectionFrame = requestAnimationFrame(() => detectSilence(historyId));
+        }
+
+        function stopRecording() {
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+            }
+            if (silenceDetectionFrame) {
+                cancelAnimationFrame(silenceDetectionFrame);
+                silenceDetectionFrame = null;
+            }
+            if (audioContext && audioContext.state !== 'closed') {
+                audioContext.close();
+            }
+            silenceStartTime = 0;
+        }
+        
+        async function processRecording(historyId) {
+            if (audioChunks.length === 0) {
+                statusElement.innerHTML = '<i class="fas fa-info-circle" style="margin-right: 8px;"></i>No audio detected. Moving to the next question...';
+                updateHistoryAnswer(historyId, "No answer provided.", false);
+                currentQuestionIndex++;
+                setTimeout(handleQuestion, 2000);
+                return;
+            }
+            const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+            statusElement.innerHTML = '<div class="spinner"></div>Transcribing audio...';
+            updateHistoryAnswer(historyId, 'Transcribing...', true);
+            
+            const formData = new FormData();
+            formData.append('audio_file', audioBlob, 'recording.webm');
+            formData.append('language', question_language);
+
+            try {
+                const transcribeResponse = await fetch('/transcribe', {
+                    method: 'POST',
+                    body: formData,
+                });
+                if (!transcribeResponse.ok) throw new Error('Transcription failed');
+                const transcribeData = await transcribeResponse.json();
+                statusElement.innerHTML = `<i class="fas fa-comment-alt" style="margin-right: 8px; color: #2ecc71;"></i> Transcription complete`;
+                
+                await sendAnswerForProcessing(transcribeData.transcription, historyId);
+            } catch (error) {
+                console.error('Error during processing:', error);
+                statusElement.innerHTML = '<i class="fas fa-exclamation-triangle" style="color: #e74c3c; margin-right: 8px;"></i>Transcription error, retrying question...';
+                updateHistoryAnswer(historyId, 'Transcription error.', false);
+                setTimeout(handleQuestion, 2000);
+            }
+        }
+
+        async function sendAnswerForProcessing(answerText, historyId) {
+            statusElement.innerHTML = '<div class="spinner"></div>Processing your answer...';
+            updateHistoryAnswer(historyId, ` - Processing...`, true);
+            
+            try {
+                const response = await fetch('/process_answer', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        answer: answerText,
+                        question_data: questions[currentQuestionIndex]
+                    })
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json().catch(() => ({error: "Unknown server error"}));
+                    throw new Error(errorData.error);
+                }
+
+                const processData = await response.json();
+                responseElement.style.display = 'flex';
+                responseText.textContent = processData.response;
+                responseElement.classList.remove('success-animation');
+                void responseElement.offsetWidth; // Trigger reflow
+                responseElement.classList.add('success-animation');
+                
+                updateHistoryAnswer(historyId, ` ${processData.response}`, false);
+                
+                currentQuestionIndex++; 
+                
+                statusElement.innerHTML = '<i class="fas fa-clock" style="margin-right: 8px; color: #f39c12;"></i>Moving to next question...';
+                
+                setTimeout(handleQuestion, 2500);
+
+            } catch (error) {
+                console.error('Error processing answer:', error);
+                statusElement.innerHTML = `<i class="fas fa-exclamation-triangle" style="color: #e74c3c; margin-right: 8px;"></i>Error: ${error.message}. Retrying question...`;
+                updateHistoryAnswer(historyId, 'Processing error.', false);
+                setTimeout(handleQuestion, 3000);
+            }
+        }
+
+        // --- NEW AND CORRECTED HISTORY FUNCTIONS ---
+
+        function addHistoryItem(questionText) {
+            const historyId = `qa-item-${currentQuestionIndex}`;
+            const item = document.createElement('div');
+            item.className = 'qa-item';
+            item.id = historyId;
+            
+            item.innerHTML = `
+                <div class="question-number">${currentQuestionIndex + 1}</div>
+                <div class="qa-question">
+                    <i class="fas fa-question-circle"></i>
+                    <span>${questionText}</span>
+                </div>
+                <div class="qa-answer">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <span>Awaiting answer...</span>
+                </div>
+            `;
+            qaHistoryContainer.appendChild(item);
+            qaHistoryContainer.scrollTop = qaHistoryContainer.scrollHeight;
+            return historyId;
+        }
+
+        function updateHistoryAnswer(historyId, answerText, isProcessing) {
+            const item = document.getElementById(historyId);
+            if (!item) return;
+
+            const answerDiv = item.querySelector('.qa-answer');
+            if (isProcessing) {
+                answerDiv.classList.add('processing');
+                answerDiv.innerHTML = `<i class="fas fa-cogs fa-spin"></i><span>Processing</span>`;
+            } else {
+                answerDiv.classList.remove('processing');
+                answerDiv.innerHTML = `<i class="fas fa-comment-dots"></i><span>${answerText}</span>`;
+            }
+            qaHistoryContainer.scrollTop = qaHistoryContainer.scrollHeight;
+        }
+
+        function updateCurrentQuestion(newHistoryId) {
+            const currentItem = document.querySelector('.qa-item.current');
+            if (currentItem) {
+                currentItem.classList.remove('current');
+            }
+            const newItem = document.getElementById(newHistoryId);
+            if (newItem) {
+                newItem.classList.add('current');
+            }
+        }
+    </script>
+</body>
+</html>

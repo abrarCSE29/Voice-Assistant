@@ -1,0 +1,112 @@
+Dummy Knowledge Base for "GrokBank"
+This knowledge base is designed as a structured JSON-like format for easy parsing by a voice assistant. It includes key categories with sub-sections containing questions, answers, and relevant details. The voice assistant can match user queries to these entries using natural language processing (e.g., keyword matching or semantic similarity) and respond in a conversational tone, such as "Based on our knowledge, [answer]. How else can I help?"
+
+For example:
+
+If a user asks about opening an account, the assistant can pull from the "Account Types" or "Services" sections.
+Responses should be polite, confirm understanding, and offer follow-ups like "Would you like more details?"
+Knowledge Base Structure
+text
+{
+  "bank_name": "GrokBank",
+  "overview": "GrokBank is a fictional modern bank offering personal and business banking services with a focus on digital security and customer convenience. Established in 2020, we serve over 1 million customers worldwide.",
+  
+  "account_types": {
+    "savings_account": {
+      "description": "A basic savings account for everyday saving with interest.",
+      "interest_rate": "2.5% APY",
+      "minimum_balance": "$100",
+      "features": ["Free ATM access", "Mobile app integration", "No monthly fees if balance is maintained"],
+      "how_to_open": "Visit a branch, use our app, or apply online at grokbank.com/open-savings. Required: ID, proof of address, and initial deposit."
+    },
+    "checking_account": {
+      "description": "For daily transactions like deposits, withdrawals, and bill payments.",
+      "interest_rate": "0.5% APY (on balances over $1,000)",
+      "minimum_balance": "None",
+      "features": ["Debit card included", "Overdraft protection available", "Unlimited transactions"],
+      "how_to_open": "Apply online or in-branch with ID and proof of address."
+    },
+    "business_account": {
+      "description": "Tailored for small businesses with payroll and invoicing tools.",
+      "interest_rate": "1.0% APY",
+      "minimum_balance": "$500",
+      "features": ["Business debit card", "Integration with accounting software", "Merchant services"],
+      "how_to_open": "Submit business registration documents, ID, and apply via app or branch."
+    }
+  },
+  
+  "services_offered": {
+    "loans": {
+      "personal_loan": "Unsecured loans up to $50,000 with rates starting at 5.99% APR. Approval in 24 hours.",
+      "mortgage": "Home loans with fixed or variable rates from 3.5% APR. Pre-approval available online.",
+      "auto_loan": "Financing for new or used cars at 4.0% APR, terms up to 72 months."
+    },
+    "credit_cards": {
+      "rewards_card": "Earn 2% cash back on all purchases. Annual fee: $0. APR: 15-25%.",
+      "secured_card": "For building credit, deposit matches credit limit. APR: 18%.",
+      "application_process": "Apply online with credit check; instant decision for qualified applicants."
+    },
+    "investment_services": {
+      "description": "Brokerage accounts for stocks, bonds, and mutual funds. Robo-advisor available for automated investing.",
+      "minimum_investment": "$1,000",
+      "fees": "0.25% annual management fee."
+    },
+    "online_banking": {
+      "features": ["Bill pay", "Mobile check deposit", "Account alerts", "24/7 access via app or website."],
+      "security": "Two-factor authentication and biometric login required."
+    }
+  },
+  
+  "fees_and_charges": {
+    "atm_fees": "Free for in-network ATMs; $2.50 for out-of-network.",
+    "overdraft_fee": "$35 per occurrence, waived with overdraft protection.",
+    "wire_transfer": "Domestic: $15; International: $45.",
+    "monthly_maintenance": "Waived for accounts with direct deposit or minimum balance.",
+    "fee_waivers": "Students and seniors get reduced fees; check eligibility."
+  },
+  
+  "security_and_privacy": {
+    "fraud_protection": "We monitor accounts 24/7. Report suspicious activity immediately to freeze your account.",
+    "data_privacy": "Compliant with GDPR and CCPA. We never sell your data.",
+    "lost_card": "Call 1-800-GROK-BANK to report and get a replacement within 3 days.",
+    "tips": ["Use strong passwords", "Enable notifications", "Avoid public Wi-Fi for banking."]
+  },
+  
+  "contact_information": {
+    "customer_service": "Phone: 1-800-GROK-BANK (24/7). Email: support@grokbank.com.",
+    "branches": "Over 500 locations nationwide; find nearest at grokbank.com/locations.",
+    "social_media": "Follow us on X @GrokBank for updates.",
+    "emergency": "For fraud: Call immediately. International support: +1-123-456-7890."
+  },
+  
+  "common_faqs": [
+    {
+      "question": "How do I reset my password?",
+      "answer": "Go to grokbank.com/login, click 'Forgot Password,' and follow the prompts. You'll need your email or phone for verification."
+    },
+    {
+      "question": "What are your hours of operation?",
+      "answer": "Branches: Mon-Fri 9AM-5PM, Sat 9AM-1PM. Online and app: 24/7."
+    },
+    {
+      "question": "How can I transfer money?",
+      "answer": "Use the app for instant transfers between GrokBank accounts (free) or to external banks (may take 1-3 days, fee applies)."
+    },
+    {
+      "question": "Do you offer international banking?",
+      "answer": "Yes, with multi-currency accounts and low forex fees. Contact us for details."
+    },
+    {
+      "question": "What if I have a complaint?",
+      "answer": "Submit via app or call customer service. We aim to resolve within 48 hours."
+    }
+  ],
+  
+  "response_guidelines_for_assistant": {
+    "tone": "Friendly, helpful, and professional. Use simple language.",
+    "escalation": "If query is complex (e.g., disputes), suggest contacting a human agent.",
+    "limitations": "Do not provide financial advice; direct to professionals if needed.",
+    "confirmation": "Always confirm user intent, e.g., 'Did you mean [rephrased query]?'",
+    "fallback": "If no match: 'I'm sorry, I don't have info on that. Can you rephrase or contact support?'"
+  }
+}
