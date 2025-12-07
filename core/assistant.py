@@ -9,7 +9,7 @@ from core.transcribe_text_to_speech import read_question
 
 
 def start_assistant():
-    with open('core/questions_bangla.json', 'r', encoding="utf-8") as f:
+    with open('core/questions.json', 'r', encoding="utf-8") as f:
         questions = json.load(f)
         
     for item in questions:

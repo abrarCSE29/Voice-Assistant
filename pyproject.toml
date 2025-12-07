@@ -3,22 +3,24 @@ name = "voice-assistant"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.10"
 dependencies = [
     "faster-whisper>=1.2.0",
     "flask>=3.1.1",
     "langchain[ollama]>=0.3.27",
     "langchain-google-genai>=2.1.9",
-    "numpy>=2.3.2",
-    "pyaudio>=0.2.14",
-    "python-dotenv>=1.1.1",
-    "setuptools<81",
-    "torch>=2.8.0",
+    "numpy",
+    "pyaudio",
+    "python-dotenv",
+    "setuptools",
+    "torch",
     "gTTS",
-    "mutagen>=1.47.0",
-    "playsound3>=3.2.5",
-    "transformers>=4.55.2",
-    "pydub>=0.25.1",
+    "mutagen",
+    "playsound3",
+    "transformers",
+    "pydub",
+    "scipy",
+    "soundfile",
 ]
 
 [tool.setuptools.packages.find]
