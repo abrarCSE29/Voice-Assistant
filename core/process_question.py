@@ -25,8 +25,8 @@ def process_user_answer(data: dict):
     if not api_key:
         raise ValueError("GOOGLE_API_KEY environment variable not set. Please create a .env file and add it there.")
 
-    # llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", google_api_key=api_key)
-    llm = OllamaLLM(model="gemma3:1b")
+    llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", google_api_key=api_key)
+    # llm = OllamaLLM(model="gemma3:1b")
 
     question = data.get("questionnaire", {}).get("question")
     options = data.get("questionnaire", {}).get("options", [])
