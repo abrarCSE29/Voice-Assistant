@@ -206,20 +206,3 @@ pip install -r requirements.txt
 3. Make your changes and commit: `git commit -am 'Add feature'`
 4. Push to the branch: `git push origin feature-name`
 5. Submit a pull request
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## Support
-
-For support and questions:
-- Create an issue on GitHub
-- Check the documentation for common solutions
-
-## Acknowledgments
-
-- OpenAI Whisper for speech recognition
-- Google Gemini for language processing
-- Flask community for the web framework
-- All contributors and maintainers
